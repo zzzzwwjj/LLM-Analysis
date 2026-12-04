@@ -175,6 +175,46 @@ const svg = registry.get('operator-canvas');
 const clickable = svg.querySelectorAll('.df-node');
 console.log(`  info  interactive nodes: ${clickable.length}, tab clicks: ${tabs.length}`);
 
+// text-collision audit over the *runtime* SVG (the static auditor cannot see it)
+const svgRoot = registry.get('operator-canvas');
+const textBoxes = [];
+(function collect(n) {
+  n.children.forEach((c) => {
+    if (c.tagName === 'TEXT') {
+      const x = parseFloat(c.getAttribute('x'));
+      const y = parseFloat(c.getAttribute('y'));
+      const content = (c.textContent || '').trim();
+      const fs2 = parseFloat(c.getAttribute('font-size') || '12');
+      const anchor = c.getAttribute('text-anchor') || 'start';
+      if (Number.isFinite(x) && Number.isFinite(y) && content) {
+        let em = 0;
+        for (const ch of content) em += ch.charCodeAt(0) > 255 ? 1.0 : 0.58;
+        const w = em * fs2;
+        const h = fs2 * 1.1;
+        const left = anchor === 'middle' ? x - w / 2 : anchor === 'end' ? x - w : x;
+        textBoxes.push({ left, top: y - h * 0.82, right: left + w, bottom: y - h * 0.82 + h, content: content.slice(0, 24), x, y });
+      }
+    }
+    collect(c);
+  });
+})(svgRoot);
+
+let collisions = 0;
+for (let i = 0; i < textBoxes.length; i += 1) {
+  for (let j = i + 1; j < textBoxes.length; j += 1) {
+    const a = textBoxes[i];
+    const b = textBoxes[j];
+    const ox = Math.min(a.right, b.right) - Math.max(a.left, b.left);
+    const oy = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+    if (ox > 6 && oy > 4) {
+      console.warn(`  WARN text overlap: "${a.content}" (${a.x},${a.y}) x "${b.content}" (${b.x},${b.y})`);
+      collisions += 1;
+    }
+  }
+}
+console.log(`  info  operator SVG text boxes: ${textBoxes.length}, overlaps: ${collisions}`);
+if (collisions > 0) failed += 1;
+
 const total = [...registry.values()].reduce((a, n) => a + countAll(n), 0);
 function countAll(n) { return 1 + n.children.reduce((a, c) => a + countAll(c), 0); }
 console.log(`\nDOM smoke: ${executed} engine script(s), ${total} nodes materialised, ${failed} failed tab(s)`);
