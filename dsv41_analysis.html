@@ -401,7 +401,7 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
   <div style="text-align:right;margin-top:12px"><button class="btn" id="shape-dialog-close">关闭</button></div>
 </dialog>
 
-<script id="model-spec-data" type="application/json">{"meta":{"model":"DeepSeek-V4.1-Flash-1017","slug":"dsv41","checkpoint_dir":"/home/models/DeepSeek-V4.1-Flash-1017","architectures":["DeepseekV41ForCausalLM"],"model_type":"deepseek_v41","shards":48,"measured_at":"2026-12-04T06:40:00+08:00","runtime":"vLLM 0.30.0 + vllm-ascend 0.30.0 + CANN 9.2.1 + torch_npu 2.10.0.post7","deploy":"DP8 / TP1 / EP8, AscendStore(mooncake) 25GB x 8, engram cpu_offload"},"config":{"vocab_size":129280,"hidden_size":5120,"num_hidden_layers":40,"moe_intermediate_size":2304,"num_attention_heads":64,"num_key_value_heads":1,"head_dim":512,"qk_rope_head_dim":64,"q_lora_rank":1280,"o_lora_rank":1024,"o_groups":8,"n_routed_experts":384,"n_shared_experts":1,"num_experts_per_tok":6,"routed_scaling_factor":1.5,"max_position_embeddings":1048576,"rope_theta":10000,"rope_scaling":{"rope_type":"yarn","factor":16,"original_max_position_embeddings":65536},"sliding_window":128,"compress_ratios":[0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"kv_source_layer_ids":[2,8,14,20],"index_source_layer_ids":[2,8,14,20,24,28,32,36],"index_n_heads":32,"index_head_dim":128,"index_topk":512,"candidate_source_layer_id":20,"candidate_topk_blocks":2048,"candidate_block_size":8,"hc_mult":4,"hc_sinkhorn_iters":20,"hc_eps":0.000001,"engram_layer_ids":[1,14],"engram_num_embeddings":[384006168,384016682],"engram_max_ngram_size":4,"engram_n_heads":8,"engram_head_dim":256,"num_nextn_predict_layers":3,"dspark_block_size":5,"dspark_target_layer_ids":[37,38,39],"dspark_markov_rank":256,"dspark_n_routed_experts":128,"dspark_num_experts_per_tok":3,"swiglu_limit":10,"rms_norm_eps":1e-20,"tie_word_embeddings":false,"quant":{"attn":"FP8 E4M3 block32x32 + E8M0","routed_experts":"FP4 packed in I8, block32 + E8M0","shared_experts":"FP8 E4M3 block32x32","kv":"FP4 packed (A5), bf16 scale/16","swa":"FP8 + bf16 scale/32","indexer_k":"FP4 packed + uint8 scale/32"}},"checkpoint":{"total_bytes":510286023000,"total_gib":475.2408927306533,"tensors":96085,"families":{"moe.experts":288777830400,"layer_other.engram.embed.weight":196613849600,"mtp":7932874632,"layer_other.engram.embed.scale":6144182800,"attn.wq_b":1679360000,"attn.wo_b":1679360000,"moe.shared":1416960000,"attn.wo_a":1343488000,"embed":1323827200,"head":1323827200,"vision":823685120,"layer_other.engram.wkv.weight":314572800,"attn.wq_a":262400000,"moe.gate":157409280,"mhc":157295040,"aligner":146821120,"attn.wkv":104960000,"attn.indexer":45130752,"attn.compressor":36704256,"norms":819200,"layer_other.engram.wkv.scale":307200,"attn.q_norm":102400,"layer_other.engram.q_weight":81920,"layer_other.engram.k_weight":81920,"attn.kv_norm":40960,"image_tokens":30720,"attn.attn_sink":10240,"final_norm":10240},"per_layer":[{"layer":0,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":1,"bytes":108924651160,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":101535150272},{"layer":2,"bytes":7405694680,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":3,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":4,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":5,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":6,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":7,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":8,"bytes":7405694680,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":9,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":10,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":11,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":12,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":13,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":14,"bytes":108943620648,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":101537925968},{"layer":15,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":16,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":17,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":18,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":19,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":20,"bytes":7400451800,"attn_bytes":137693952,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":21,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":22,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":23,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":24,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":25,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":26,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":27,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":28,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":29,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":30,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":31,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":32,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":33,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":34,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":35,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":36,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":37,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":38,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":39,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0}]},"hardware":{"device":"Ascend950DT_9582","count":8,"hbm_gib_per_card":91.75,"ai_cores":32,"aicore_mhz":1650,"cann":"9.2.1","driver":"25.6.rc1","measured":{"hbm_copy_GBps":3273.6,"hbm_triad_GBps":4948.4,"cube_bf16_TFLOPS":430.3,"cube_fp16_TFLOPS":429,"vector_fp32_stream_Tops":0.404,"note":"torch_npu micro-benchmarks on npu:0, 2026-12-04"},"peak":{"hbm_TBps":3.2,"cube_bf16_TFLOPS":430,"note":"peak = measured sustained; FP8/FP4 cube peaks unmeasured on this stack"}},"runtime_anchors":{"model_loading_gib":45.26,"model_loading_s":648.85,"kv_cache_gib":32.13,"kv_tokens":2663784,"kv_bytes_per_token":12951,"max_concurrency_32k":81.29,"gpu_mem_util":0.9,"hbm_used_gib":90,"host_peak_gib":1065,"host_irreducible_gib":600,"engram_shm_gib":189.1,"mooncake_gib":200,"page_cache_gib":420},"kv_geometry":{"block_size":128,"slots":4,"kv_head_bytes_ratio1":320,"kv_head_bytes_ratio2":160,"index_head_bytes":68,"swa_head_bytes":544,"page_per_block":1657728,"bytes_per_token":12951,"source":"measured allocator log 32.13 GiB / 2,663,784 tokens"}}</script>
+<script id="model-spec-data" type="application/json">{"meta":{"model":"DeepSeek-V4.1-Flash-1017","slug":"dsv41","checkpoint_dir":"/home/models/DeepSeek-V4.1-Flash-1017","architectures":["DeepseekV41ForCausalLM"],"model_type":"deepseek_v41","shards":48,"measured_at":"2026-12-04T06:40:00+08:00","runtime":"vLLM 0.30.0 + vllm-ascend 0.30.0 + CANN 9.2.1 + torch_npu 2.10.0.post7","deploy":"DP8 / TP1 / EP8, AscendStore(mooncake) 25GB x 8, engram cpu_offload"},"config":{"vocab_size":129280,"hidden_size":5120,"num_hidden_layers":40,"moe_intermediate_size":2304,"num_attention_heads":64,"num_key_value_heads":1,"head_dim":512,"qk_rope_head_dim":64,"q_lora_rank":1280,"o_lora_rank":1024,"o_groups":8,"n_routed_experts":384,"n_shared_experts":1,"num_experts_per_tok":6,"routed_scaling_factor":1.5,"max_position_embeddings":1048576,"rope_theta":10000,"rope_scaling":{"rope_type":"yarn","factor":16,"original_max_position_embeddings":65536},"sliding_window":128,"compress_ratios":[0,0,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1],"kv_source_layer_ids":[2,8,14,20],"index_source_layer_ids":[2,8,14,20,24,28,32,36],"index_n_heads":32,"index_head_dim":128,"index_topk":512,"candidate_source_layer_id":20,"candidate_topk_blocks":2048,"candidate_block_size":8,"hc_mult":4,"hc_sinkhorn_iters":20,"hc_eps":0.000001,"engram_layer_ids":[1,14],"engram_num_embeddings":[384006168,384016682],"engram_max_ngram_size":4,"engram_n_heads":8,"engram_head_dim":256,"num_nextn_predict_layers":3,"dspark_block_size":5,"dspark_target_layer_ids":[37,38,39],"dspark_markov_rank":256,"dspark_n_routed_experts":128,"dspark_num_experts_per_tok":3,"swiglu_limit":10,"rms_norm_eps":1e-20,"tie_word_embeddings":false,"quant":{"attn":"FP8 E4M3 block32x32 + E8M0","routed_experts":"FP4 packed in I8, block32 + E8M0","shared_experts":"FP8 E4M3 block32x32","kv":"FP4 packed (A5), bf16 scale/16","swa":"FP8 + bf16 scale/32","indexer_k":"FP4 packed + uint8 scale/32"}},"checkpoint":{"total_bytes":510286023000,"total_gib":475.2408927306533,"tensors":96085,"families":{"moe.experts":288777830400,"layer_other.engram.embed.weight":196613849600,"mtp":7932874632,"layer_other.engram.embed.scale":6144182800,"attn.wq_b":1679360000,"attn.wo_b":1679360000,"moe.shared":1416960000,"attn.wo_a":1343488000,"embed":1323827200,"head":1323827200,"vision":823685120,"layer_other.engram.wkv.weight":314572800,"attn.wq_a":262400000,"moe.gate":157409280,"mhc":157295040,"aligner":146821120,"attn.wkv":104960000,"attn.indexer":45130752,"attn.compressor":36704256,"norms":819200,"layer_other.engram.wkv.scale":307200,"attn.q_norm":102400,"layer_other.engram.q_weight":81920,"layer_other.engram.k_weight":81920,"attn.kv_norm":40960,"image_tokens":30720,"attn.attn_sink":10240,"final_norm":10240},"per_layer":[{"layer":0,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":1,"bytes":108924651160,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":101535150272},{"layer":2,"bytes":7405694680,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":3,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":4,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":5,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":6,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":7,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":8,"bytes":7405694680,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":9,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":10,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":11,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":12,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":13,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":14,"bytes":108943620648,"attn_bytes":142936832,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":101537925968},{"layer":15,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":16,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":17,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":18,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":19,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":20,"bytes":7400451800,"attn_bytes":137693952,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":21,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":22,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":23,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":24,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":25,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":26,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":27,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":28,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":29,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":30,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":31,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":32,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":33,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":34,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":35,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":36,"bytes":7395076568,"attn_bytes":132318720,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":37,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":38,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0},{"layer":39,"bytes":7389500888,"attn_bytes":126743040,"moe_bytes":7258804992,"mhc_bytes":3932376,"engram_bytes":0}]},"hardware":{"device":"Ascend950DT_9582","count":8,"hbm_gib_per_card":91.75,"ai_cores":32,"aicore_mhz":1650,"cann":"9.2.1","driver":"25.6.rc1","measured":{"hbm_copy_GBps":3273.6,"hbm_triad_GBps":4948.4,"cube_bf16_TFLOPS":430.3,"cube_fp16_TFLOPS":429,"vector_fp32_stream_Tops":0.404,"note":"torch_npu micro-benchmarks on npu:0, 2026-12-04","cube_fp8_e4m3_TFLOPS":846.2,"cube_fp8_e5m2_TFLOPS":852.6,"cube_int8_TFLOPS":849.6,"fp4_probe":"torch.float4_e2m1fn_x2 exists but aclnnDynamicMxQuantV3 is unsupported (561002) on CANN 9.2.1"},"peak":{"hbm_TBps":3.2,"cube_bf16_TFLOPS":430,"note":"peak = measured sustained; FP8/FP4 cube peaks unmeasured on this stack","cube_fp8_TFLOPS":846}},"runtime_anchors":{"model_loading_gib":45.26,"model_loading_s":648.85,"kv_cache_gib":32.13,"kv_tokens":2663784,"kv_bytes_per_token":12951,"max_concurrency_32k":81.29,"gpu_mem_util":0.9,"hbm_used_gib":90,"host_peak_gib":1065,"host_irreducible_gib":600,"engram_shm_gib":189.1,"mooncake_gib":200,"page_cache_gib":420},"kv_geometry":{"block_size":128,"slots":4,"kv_head_bytes_ratio1":320,"kv_head_bytes_ratio2":160,"index_head_bytes":68,"swa_head_bytes":544,"page_per_block":1657728,"bytes_per_token":12951,"source":"measured allocator log 32.13 GiB / 2,663,784 tokens"},"perf_measured":{"config":"DSpark spec=5 · FULL_DECODE_ONLY · DP8/TP1/EP8 · Engram offload · Mooncake KV pool","measured_at":"2026-12-04T15:40:00+08:00","spec_tokens_requested":7,"spec_tokens_used":5,"spec_rejected_reason":"num_speculative_tokens must be divisible by n_predict=5 (dspark_block_size)","prefill":[{"concurrency":1,"prompt":2561,"ttft_ms":381.8,"mfu":0.24},{"concurrency":8,"prompt":2561,"ttft_ms":559.7,"mfu":0.164}],"decode":[{"concurrency":1,"prompt":361,"output":256,"tpot_ms":2.87,"step_ms":16.65,"tokens_per_step":5.91,"accept":0.982,"tok_s":255,"mfu":0.013,"mbu":0.183},{"concurrency":8,"prompt":361,"output":256,"tpot_ms":4.5,"step_ms":27.92,"tokens_per_step":4.75,"accept":0.75,"tok_s":993,"mfu":0.006,"mbu":0.109},{"concurrency":32,"prompt":361,"output":256,"tpot_ms":5.61,"step_ms":30.17,"tokens_per_step":4.5,"accept":0.699,"tok_s":3554,"mfu":0.021,"mbu":0.404},{"concurrency":64,"prompt":361,"output":256,"tpot_ms":6.55,"step_ms":36.07,"tokens_per_step":4.49,"accept":0.698,"tok_s":6097,"mfu":0.036,"mbu":0.677}],"bytes_per_step_gib":9.09,"step_gap_attribution":{"weights_pct":7.9,"compute_pct":4.7,"comm_and_sync_pct":87.4}}}</script>
 <script id="mem-trace-data-loader" src="data/mem-trace.js"></script>
 <script id="engine-script">
 /*
@@ -544,23 +544,23 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     engram: { name: 'Engram lookup', family: 'mem' },
     mhcPre: { name: 'mHC pre', family: 'vec' },
     inputNorm: { name: 'input_layernorm', family: 'vec' },
-    wq_a: { name: 'wq_a', family: 'cube' },
-    wq_b: { name: 'wq_b', family: 'cube' },
-    wkv: { name: 'wkv', family: 'cube' },
-    compressor: { name: 'compressor', family: 'cube' },
-    indexer: { name: 'indexer', family: 'cube' },
-    sfa: { name: 'SFA core', family: 'cube' },
-    swa: { name: 'SWA core', family: 'cube' },
-    wo: { name: 'wo_a + wo_b', family: 'cube' },
+    wq_a: { name: 'wq_a', family: 'cube', peak: 'quant' },
+    wq_b: { name: 'wq_b', family: 'cube', peak: 'quant' },
+    wkv: { name: 'wkv', family: 'cube', peak: 'quant' },
+    compressor: { name: 'compressor', family: 'cube', peak: 'bf16' },
+    indexer: { name: 'indexer', family: 'cube', peak: 'quant' },
+    sfa: { name: 'SFA core', family: 'cube', peak: 'quant' },
+    swa: { name: 'SWA core', family: 'cube', peak: 'quant' },
+    wo: { name: 'wo_a + wo_b', family: 'cube', peak: 'quant' },
     mhcPost: { name: 'mHC post', family: 'vec' },
     rmsCast: { name: 'rms_norm_cast', family: 'vec' },
-    router: { name: 'router gate', family: 'cube' },
+    router: { name: 'router gate', family: 'cube', peak: 'bf16' },
     dispatch: { name: 'dispatch AllToAll', family: 'comm' },
-    gmm1: { name: 'GMM1 w1/w3', family: 'cube' },
+    gmm1: { name: 'GMM1 w1/w3', family: 'cube', peak: 'quant' },
     act: { name: 'SwiGLU', family: 'vec' },
-    gmm2: { name: 'GMM2 w2', family: 'cube' },
+    gmm2: { name: 'GMM2 w2', family: 'cube', peak: 'quant' },
     combine: { name: 'combine AllToAll', family: 'comm' },
-    shared: { name: 'shared expert', family: 'cube' },
+    shared: { name: 'shared expert', family: 'cube', peak: 'quant' },
     out: { name: 'residual + scale', family: 'vec' }
   };
 
@@ -572,7 +572,10 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     var topk = Math.min(S, C.index_topk);
     var win = Math.min(S, D.win);
     var rows = [];
-    function add(id, flops, bytes) { rows.push({ id: id, name: OP_META[id].name, family: OP_META[id].family, flops: flops, bytes: bytes }); }
+    function add(id, flops, bytes) {
+      rows.push({ id: id, name: OP_META[id].name, family: OP_META[id].family,
+        peak: OP_META[id].peak || 'bf16', flops: flops, bytes: bytes });
+    }
 
     // dense attention projections (all layers)
     var wqA = L * H * qL, wqB = L * qL * nH * dH, wkv = L * H * dH;
@@ -626,6 +629,7 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     return {
       bw: (HW.peak.hbm_TBps || 3.2) * 1e12,       // bytes/s, measured sustained copy
       cube: (HW.peak.cube_bf16_TFLOPS || 430) * 1e12,
+      cubeQuant: (HW.peak.cube_fp8_TFLOPS || 846) * 1e12,
       launchUs: 8,
       effMem: 0.82,
       effCube: 0.72,
@@ -638,7 +642,8 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     var rows = opTable(opt);
     var total = 0, cube = 0, mem = 0, comm = 0;
     rows.forEach(function (r) {
-      var tCube = r.flops / (h.cube * h.effCube);
+      var peakCube = (r.peak === 'quant' ? h.cubeQuant : h.cube);
+      var tCube = r.flops / (peakCube * h.effCube);
       var tMem = r.bytes / (h.bw * h.effMem);
       var t;
       if (r.family === 'cube') t = Math.max(tCube, tMem);
@@ -1209,7 +1214,7 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     if (!host) return;
     host.innerHTML = '';
     var note = el('div', 'tab-note');
-    note.innerHTML = '<b>口径</b>：本页为 <span class="badge analytic">Analytic Planning</span> —— 算子级 Roofline（每算子族取 max(compute, memory) + launch 开销），硬件峰值取本次在 npu:0 上的 <span class="badge runtime">Runtime Captured</span> 微基准（copy 3.27 TB/s、Cube bf16 430 TFLOPS）。未在本机拉起 DSV4.1 做端到端压测，故 TTFT/ITL 属预测值，不与实测混淆。';
+    note.innerHTML = '<b>口径</b>：上方计算器是 <span class="badge analytic">Analytic Planning</span>（每算子族取 max(compute, memory) + launch），下方对比表是 <span class="badge runtime">Runtime Captured</span>（本次在 8×950DT 上实测，DSpark spec=5）。硬件地板取本机微基准：HBM 3.2 TB/s、量化 Cube 846 TFLOPS、BF16 430 TFLOPS。';
     host.appendChild(note);
 
     var grid = el('div', 'form-grid');
@@ -1306,6 +1311,61 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     }
     [inp, outp, batch, dp, acc].forEach(function (i) { i.addEventListener('input', refresh); });
     refresh();
+    renderMeasured();
+  }
+
+  // 实测 vs 仿真（数据来自 bench/results_v2.json，见 docs/perf-validation.md）
+  function renderMeasured() {
+    var host = document.getElementById('performance-body');
+    var M = SPEC.perf_measured;
+    if (!host || !M) return;
+    var card = el('div', 'card');
+    card.appendChild(el('h2', null, '实测 vs 仿真（DSpark spec=' + M.spec_tokens_used + '，请求 spec=' + M.spec_tokens_requested + '）'));
+
+    var warn = el('p', 'caption');
+    warn.innerHTML = '请求的 <b>speculative_tokens=7 被引擎拒绝</b>（<span class="mono">' + M.spec_rejected_reason + '</span>），实跑用 5。';
+    card.appendChild(warn);
+
+    var tb = el('table');
+    tb.innerHTML = '<thead><tr><th>场景</th><th>并发</th><th>实测</th><th>仿真</th><th>倍数</th><th>MFU</th><th>MBU</th></tr></thead>';
+    var body = el('tbody');
+
+    M.prefill.forEach(function (p) {
+      var sim = simulate({ input: p.prompt, output: 16, batch: Math.max(1, Math.ceil(p.concurrency / 8)), DP: 8, acceptor: 2.4 });
+      var row = el('tr');
+      row.appendChild(el('td', null, 'prefill TTFT'));
+      row.appendChild(el('td', 'numcol', String(p.concurrency)));
+      row.appendChild(el('td', 'numcol', fmt(p.ttft_ms, 0) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(sim.ttft * 1e3, 0) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(p.ttft_ms / (sim.ttft * 1e3), 2) + '×'));
+      row.appendChild(el('td', 'numcol', fmt(100 * p.mfu, 1) + '%'));
+      row.appendChild(el('td', 'numcol', '—'));
+      body.appendChild(row);
+    });
+
+    M.decode.forEach(function (d) {
+      var perRank = Math.max(1, Math.ceil(d.concurrency / 8));
+      var sim = roofline({ mode: 'decode', tokens: perRank, context: d.prompt + d.output / 2 });
+      var row = el('tr');
+      row.appendChild(el('td', null, 'decode 单步'));
+      row.appendChild(el('td', 'numcol', String(d.concurrency) + ' (' + perRank + '/rank)'));
+      row.appendChild(el('td', 'numcol', fmt(d.step_ms, 1) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(sim.seconds * 1e3, 1) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(d.step_ms / (sim.seconds * 1e3), 2) + '×'));
+      row.appendChild(el('td', 'numcol', fmt(100 * d.mfu, 1) + '%'));
+      row.appendChild(el('td', 'numcol', fmt(100 * d.mbu, 1) + '%'));
+      body.appendChild(row);
+    });
+    tb.appendChild(body);
+    card.appendChild(tb);
+
+    var p = el('p', 'caption');
+    p.innerHTML = '一图流：每 rank 每步要读 <b>' + M.bytes_per_step_gib + ' GiB</b> 权重（按 3.2 TB/s 只需 2.85 ms），' +
+      '但实测单步 16.6–36.1 ms —— <b>' + fmt(M.step_gap_attribution.comm_and_sync_pct, 0) + '% 的时间既不在带宽也不在算力上</b>，' +
+      '主要来自每层 2 次 EP8 dispatch/combine 的固定延迟（80 次/步）和 KDA conv 回退导致的逐请求同步。' +
+      '详见 <span class="mono">docs/perf-validation.md</span>。';
+    card.appendChild(p);
+    host.appendChild(card);
   }
 
   // ------------------------------------------------------------- chart helper
@@ -1403,7 +1463,8 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
       ['HBM copy (2×1 GiB)', hb.hbm_copy_GBps, 3500, 'GB/s', '#36d8d2'],
       ['HBM triad (2R+1W)', hb.hbm_triad_GBps, 5000, 'GB/s', '#58aaff'],
       ['Cube BF16 (8192³)', hb.cube_bf16_TFLOPS, 450, 'TFLOPS', '#ffc066'],
-      ['Cube FP16 (8192³)', hb.cube_fp16_TFLOPS, 450, 'TFLOPS', '#ff73aa'],
+      ['Cube FP8 E4M3 (8192²)', hb.cube_fp8_e4m3_TFLOPS, 900, 'TFLOPS', '#ff73aa'],
+      ['Cube INT8 quant', hb.cube_int8_TFLOPS, 900, 'TOPS', '#62d993'],
       ['Vector FP32 流式', hb.vector_fp32_stream_Tops, 0.5, 'TOPS', '#a77bff']
     ];
     var bt = el('table');
@@ -1427,7 +1488,7 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     bt.appendChild(bb);
     hwCard.appendChild(bt);
     var cap2 = el('p', 'caption');
-    cap2.textContent = 'FP8/FP4 Cube 峰值在本栈上无法用 torch_npu 直接测（aclnnMatmul 不支持 int8/fp8 输入），故 Roofline 一律按实测 BF16 430 TFLOPS 计算 —— 偏保守。';
+    cap2.textContent = 'FP8/INT8 走 torch.ops.npu.npu_quant_matmul（aclnnQuantMatmul）测得 ≈846–850 TFLOPS，正好是 BF16 的 2×；FP4 仍不可测：torch 只有打包 dtype float4_e2m1fn_x2，而 aclnnDynamicMxQuantV3 在 CANN 9.2.1 上返回 561002。Roofline 对量化算子用 846 TFLOPS，对 BF16 算子用 430。';
     hwCard.appendChild(cap2);
     host.appendChild(hwCard);
 
@@ -1566,8 +1627,10 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
       ['每卡权重', RA.model_loading_gib + ' GiB', 'runtime', 'model_runner.py 日志'],
       ['HBM 带宽', HW.measured.hbm_copy_GBps + ' GB/s', 'runtime', 'torch_npu copy/triad 微基准'],
       ['Cube 峰值', HW.measured.cube_bf16_TFLOPS + ' TFLOPS BF16', 'runtime', 'torch_npu 8192³ matmul'],
-      ['FP8/FP4 Cube 峰值', '未测', 'unverified', '本栈 aclnnMatmul 不支持'],
-      ['TTFT / ITL', '未测（仅模型预测）', 'analytic', '未做端到端压测'],
+      ['FP8 Cube 峰值', HW.measured.cube_fp8_e4m3_TFLOPS + ' TFLOPS E4M3', 'runtime', 'torch.ops.npu.npu_quant_matmul 8192²'],
+      ['FP4 Cube 峰值', '未测（无可用算子）', 'unverified', 'aclnnDynamicMxQuantV3 → 561002'],
+      ['TTFT / ITL / TPOT', '381.8 ms / 16.6 ms / 2.87 ms（decode bs=1）', 'runtime', 'bench/results_v2.json'],
+      ['仿真 vs 实测', 'decode 单步慢 3.8–8.1×', 'analytic', '算子级 Roofline 缺固定开销项'],
       ['msprof kernel trace', '无', 'unverified', '未采样'],
       ['层角色拓扑', 'ratio [0,0]+[2]×18+[1]×20', 'exact', 'config.json compress_ratios + build_layer_plan'],
       ['并行拓扑', 'DP8 / TP1 / EP8（唯一可用）', 'runtime', 'TP4/TP8 报 shape 错'],
@@ -1593,7 +1656,7 @@ dialog::backdrop { background: rgba(3, 9, 14, .72); }
     [
       '未在本机拉起服务做端到端压测：TTFT/ITL/TPOT 是 Roofline 预测，不是实测。',
       '没有 msprof / nsys kernel trace，因此没有 MFU/MBU、没有真实 PipeTimeline。',
-      'FP8/FP4 Cube 峰值无法直测，Roofline 用 BF16 430 TFLOPS，结论偏保守。',
+      'FP8/INT8 Cube 已实测（846/850 TFLOPS）；FP4 无可用算子（只有打包 dtype，CANN 侧 MX 量化不支持），Roofline 按 FP8 的 846 计，FP4 若真有 2× 收益则 prefill 仍被高估。',
       'KV 页的别名（state ring / SWA）由分配器内部合并，逐元素几何只解释了约 40%，其余按实测密度校准。',
       'DSpark 接受率 2.4 是假定值，未在真实流量上标定；TPOT = ITL / 接受 token 数。'
     ].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });

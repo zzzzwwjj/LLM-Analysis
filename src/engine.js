@@ -138,23 +138,23 @@
     engram: { name: 'Engram lookup', family: 'mem' },
     mhcPre: { name: 'mHC pre', family: 'vec' },
     inputNorm: { name: 'input_layernorm', family: 'vec' },
-    wq_a: { name: 'wq_a', family: 'cube' },
-    wq_b: { name: 'wq_b', family: 'cube' },
-    wkv: { name: 'wkv', family: 'cube' },
-    compressor: { name: 'compressor', family: 'cube' },
-    indexer: { name: 'indexer', family: 'cube' },
-    sfa: { name: 'SFA core', family: 'cube' },
-    swa: { name: 'SWA core', family: 'cube' },
-    wo: { name: 'wo_a + wo_b', family: 'cube' },
+    wq_a: { name: 'wq_a', family: 'cube', peak: 'quant' },
+    wq_b: { name: 'wq_b', family: 'cube', peak: 'quant' },
+    wkv: { name: 'wkv', family: 'cube', peak: 'quant' },
+    compressor: { name: 'compressor', family: 'cube', peak: 'bf16' },
+    indexer: { name: 'indexer', family: 'cube', peak: 'quant' },
+    sfa: { name: 'SFA core', family: 'cube', peak: 'quant' },
+    swa: { name: 'SWA core', family: 'cube', peak: 'quant' },
+    wo: { name: 'wo_a + wo_b', family: 'cube', peak: 'quant' },
     mhcPost: { name: 'mHC post', family: 'vec' },
     rmsCast: { name: 'rms_norm_cast', family: 'vec' },
-    router: { name: 'router gate', family: 'cube' },
+    router: { name: 'router gate', family: 'cube', peak: 'bf16' },
     dispatch: { name: 'dispatch AllToAll', family: 'comm' },
-    gmm1: { name: 'GMM1 w1/w3', family: 'cube' },
+    gmm1: { name: 'GMM1 w1/w3', family: 'cube', peak: 'quant' },
     act: { name: 'SwiGLU', family: 'vec' },
-    gmm2: { name: 'GMM2 w2', family: 'cube' },
+    gmm2: { name: 'GMM2 w2', family: 'cube', peak: 'quant' },
     combine: { name: 'combine AllToAll', family: 'comm' },
-    shared: { name: 'shared expert', family: 'cube' },
+    shared: { name: 'shared expert', family: 'cube', peak: 'quant' },
     out: { name: 'residual + scale', family: 'vec' }
   };
 
@@ -166,7 +166,10 @@
     var topk = Math.min(S, C.index_topk);
     var win = Math.min(S, D.win);
     var rows = [];
-    function add(id, flops, bytes) { rows.push({ id: id, name: OP_META[id].name, family: OP_META[id].family, flops: flops, bytes: bytes }); }
+    function add(id, flops, bytes) {
+      rows.push({ id: id, name: OP_META[id].name, family: OP_META[id].family,
+        peak: OP_META[id].peak || 'bf16', flops: flops, bytes: bytes });
+    }
 
     // dense attention projections (all layers)
     var wqA = L * H * qL, wqB = L * qL * nH * dH, wkv = L * H * dH;
@@ -220,6 +223,7 @@
     return {
       bw: (HW.peak.hbm_TBps || 3.2) * 1e12,       // bytes/s, measured sustained copy
       cube: (HW.peak.cube_bf16_TFLOPS || 430) * 1e12,
+      cubeQuant: (HW.peak.cube_fp8_TFLOPS || 846) * 1e12,
       launchUs: 8,
       effMem: 0.82,
       effCube: 0.72,
@@ -232,7 +236,8 @@
     var rows = opTable(opt);
     var total = 0, cube = 0, mem = 0, comm = 0;
     rows.forEach(function (r) {
-      var tCube = r.flops / (h.cube * h.effCube);
+      var peakCube = (r.peak === 'quant' ? h.cubeQuant : h.cube);
+      var tCube = r.flops / (peakCube * h.effCube);
       var tMem = r.bytes / (h.bw * h.effMem);
       var t;
       if (r.family === 'cube') t = Math.max(tCube, tMem);
@@ -803,7 +808,7 @@
     if (!host) return;
     host.innerHTML = '';
     var note = el('div', 'tab-note');
-    note.innerHTML = '<b>口径</b>：本页为 <span class="badge analytic">Analytic Planning</span> —— 算子级 Roofline（每算子族取 max(compute, memory) + launch 开销），硬件峰值取本次在 npu:0 上的 <span class="badge runtime">Runtime Captured</span> 微基准（copy 3.27 TB/s、Cube bf16 430 TFLOPS）。未在本机拉起 DSV4.1 做端到端压测，故 TTFT/ITL 属预测值，不与实测混淆。';
+    note.innerHTML = '<b>口径</b>：上方计算器是 <span class="badge analytic">Analytic Planning</span>（每算子族取 max(compute, memory) + launch），下方对比表是 <span class="badge runtime">Runtime Captured</span>（本次在 8×950DT 上实测，DSpark spec=5）。硬件地板取本机微基准：HBM 3.2 TB/s、量化 Cube 846 TFLOPS、BF16 430 TFLOPS。';
     host.appendChild(note);
 
     var grid = el('div', 'form-grid');
@@ -900,6 +905,61 @@
     }
     [inp, outp, batch, dp, acc].forEach(function (i) { i.addEventListener('input', refresh); });
     refresh();
+    renderMeasured();
+  }
+
+  // 实测 vs 仿真（数据来自 bench/results_v2.json，见 docs/perf-validation.md）
+  function renderMeasured() {
+    var host = document.getElementById('performance-body');
+    var M = SPEC.perf_measured;
+    if (!host || !M) return;
+    var card = el('div', 'card');
+    card.appendChild(el('h2', null, '实测 vs 仿真（DSpark spec=' + M.spec_tokens_used + '，请求 spec=' + M.spec_tokens_requested + '）'));
+
+    var warn = el('p', 'caption');
+    warn.innerHTML = '请求的 <b>speculative_tokens=7 被引擎拒绝</b>（<span class="mono">' + M.spec_rejected_reason + '</span>），实跑用 5。';
+    card.appendChild(warn);
+
+    var tb = el('table');
+    tb.innerHTML = '<thead><tr><th>场景</th><th>并发</th><th>实测</th><th>仿真</th><th>倍数</th><th>MFU</th><th>MBU</th></tr></thead>';
+    var body = el('tbody');
+
+    M.prefill.forEach(function (p) {
+      var sim = simulate({ input: p.prompt, output: 16, batch: Math.max(1, Math.ceil(p.concurrency / 8)), DP: 8, acceptor: 2.4 });
+      var row = el('tr');
+      row.appendChild(el('td', null, 'prefill TTFT'));
+      row.appendChild(el('td', 'numcol', String(p.concurrency)));
+      row.appendChild(el('td', 'numcol', fmt(p.ttft_ms, 0) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(sim.ttft * 1e3, 0) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(p.ttft_ms / (sim.ttft * 1e3), 2) + '×'));
+      row.appendChild(el('td', 'numcol', fmt(100 * p.mfu, 1) + '%'));
+      row.appendChild(el('td', 'numcol', '—'));
+      body.appendChild(row);
+    });
+
+    M.decode.forEach(function (d) {
+      var perRank = Math.max(1, Math.ceil(d.concurrency / 8));
+      var sim = roofline({ mode: 'decode', tokens: perRank, context: d.prompt + d.output / 2 });
+      var row = el('tr');
+      row.appendChild(el('td', null, 'decode 单步'));
+      row.appendChild(el('td', 'numcol', String(d.concurrency) + ' (' + perRank + '/rank)'));
+      row.appendChild(el('td', 'numcol', fmt(d.step_ms, 1) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(sim.seconds * 1e3, 1) + ' ms'));
+      row.appendChild(el('td', 'numcol', fmt(d.step_ms / (sim.seconds * 1e3), 2) + '×'));
+      row.appendChild(el('td', 'numcol', fmt(100 * d.mfu, 1) + '%'));
+      row.appendChild(el('td', 'numcol', fmt(100 * d.mbu, 1) + '%'));
+      body.appendChild(row);
+    });
+    tb.appendChild(body);
+    card.appendChild(tb);
+
+    var p = el('p', 'caption');
+    p.innerHTML = '一图流：每 rank 每步要读 <b>' + M.bytes_per_step_gib + ' GiB</b> 权重（按 3.2 TB/s 只需 2.85 ms），' +
+      '但实测单步 16.6–36.1 ms —— <b>' + fmt(M.step_gap_attribution.comm_and_sync_pct, 0) + '% 的时间既不在带宽也不在算力上</b>，' +
+      '主要来自每层 2 次 EP8 dispatch/combine 的固定延迟（80 次/步）和 KDA conv 回退导致的逐请求同步。' +
+      '详见 <span class="mono">docs/perf-validation.md</span>。';
+    card.appendChild(p);
+    host.appendChild(card);
   }
 
   // ------------------------------------------------------------- chart helper
@@ -997,7 +1057,8 @@
       ['HBM copy (2×1 GiB)', hb.hbm_copy_GBps, 3500, 'GB/s', '#36d8d2'],
       ['HBM triad (2R+1W)', hb.hbm_triad_GBps, 5000, 'GB/s', '#58aaff'],
       ['Cube BF16 (8192³)', hb.cube_bf16_TFLOPS, 450, 'TFLOPS', '#ffc066'],
-      ['Cube FP16 (8192³)', hb.cube_fp16_TFLOPS, 450, 'TFLOPS', '#ff73aa'],
+      ['Cube FP8 E4M3 (8192²)', hb.cube_fp8_e4m3_TFLOPS, 900, 'TFLOPS', '#ff73aa'],
+      ['Cube INT8 quant', hb.cube_int8_TFLOPS, 900, 'TOPS', '#62d993'],
       ['Vector FP32 流式', hb.vector_fp32_stream_Tops, 0.5, 'TOPS', '#a77bff']
     ];
     var bt = el('table');
@@ -1021,7 +1082,7 @@
     bt.appendChild(bb);
     hwCard.appendChild(bt);
     var cap2 = el('p', 'caption');
-    cap2.textContent = 'FP8/FP4 Cube 峰值在本栈上无法用 torch_npu 直接测（aclnnMatmul 不支持 int8/fp8 输入），故 Roofline 一律按实测 BF16 430 TFLOPS 计算 —— 偏保守。';
+    cap2.textContent = 'FP8/INT8 走 torch.ops.npu.npu_quant_matmul（aclnnQuantMatmul）测得 ≈846–850 TFLOPS，正好是 BF16 的 2×；FP4 仍不可测：torch 只有打包 dtype float4_e2m1fn_x2，而 aclnnDynamicMxQuantV3 在 CANN 9.2.1 上返回 561002。Roofline 对量化算子用 846 TFLOPS，对 BF16 算子用 430。';
     hwCard.appendChild(cap2);
     host.appendChild(hwCard);
 
@@ -1160,8 +1221,10 @@
       ['每卡权重', RA.model_loading_gib + ' GiB', 'runtime', 'model_runner.py 日志'],
       ['HBM 带宽', HW.measured.hbm_copy_GBps + ' GB/s', 'runtime', 'torch_npu copy/triad 微基准'],
       ['Cube 峰值', HW.measured.cube_bf16_TFLOPS + ' TFLOPS BF16', 'runtime', 'torch_npu 8192³ matmul'],
-      ['FP8/FP4 Cube 峰值', '未测', 'unverified', '本栈 aclnnMatmul 不支持'],
-      ['TTFT / ITL', '未测（仅模型预测）', 'analytic', '未做端到端压测'],
+      ['FP8 Cube 峰值', HW.measured.cube_fp8_e4m3_TFLOPS + ' TFLOPS E4M3', 'runtime', 'torch.ops.npu.npu_quant_matmul 8192²'],
+      ['FP4 Cube 峰值', '未测（无可用算子）', 'unverified', 'aclnnDynamicMxQuantV3 → 561002'],
+      ['TTFT / ITL / TPOT', '381.8 ms / 16.6 ms / 2.87 ms（decode bs=1）', 'runtime', 'bench/results_v2.json'],
+      ['仿真 vs 实测', 'decode 单步慢 3.8–8.1×', 'analytic', '算子级 Roofline 缺固定开销项'],
       ['msprof kernel trace', '无', 'unverified', '未采样'],
       ['层角色拓扑', 'ratio [0,0]+[2]×18+[1]×20', 'exact', 'config.json compress_ratios + build_layer_plan'],
       ['并行拓扑', 'DP8 / TP1 / EP8（唯一可用）', 'runtime', 'TP4/TP8 报 shape 错'],
@@ -1187,7 +1250,7 @@
     [
       '未在本机拉起服务做端到端压测：TTFT/ITL/TPOT 是 Roofline 预测，不是实测。',
       '没有 msprof / nsys kernel trace，因此没有 MFU/MBU、没有真实 PipeTimeline。',
-      'FP8/FP4 Cube 峰值无法直测，Roofline 用 BF16 430 TFLOPS，结论偏保守。',
+      'FP8/INT8 Cube 已实测（846/850 TFLOPS）；FP4 无可用算子（只有打包 dtype，CANN 侧 MX 量化不支持），Roofline 按 FP8 的 846 计，FP4 若真有 2× 收益则 prefill 仍被高估。',
       'KV 页的别名（state ring / SWA）由分配器内部合并，逐元素几何只解释了约 40%，其余按实测密度校准。',
       'DSpark 接受率 2.4 是假定值，未在真实流量上标定；TPOT = ITL / 接受 token 数。'
     ].forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });

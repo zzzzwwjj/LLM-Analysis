@@ -162,17 +162,21 @@ check('peak(batch) strictly non-decreasing and equals weight+kv+workspace', () =
 });
 
 console.log('\n[10/13] 硬件下界不变量');
-check('roofline never beats the ideal compute or memory floor', () => {
+check('roofline never beats the per-operator hardware floor', () => {
   const h = DSA.hw();
   for (const opt of [
     { mode: 'decode', tokens: 8, context: 32768 },
     { mode: 'prefill', tokens: 4096, context: 4096 }
   ]) {
     const r = DSA.roofline(opt);
-    const flops = r.rows.reduce((a, x) => a + x.flops, 0);
-    const bytes = r.rows.reduce((a, x) => a + x.bytes, 0);
-    const ideal = Math.max(flops / h.cube, bytes / h.bw);
-    assert(r.seconds >= ideal, 'estimate beat the hardware floor in ' + opt.mode);
+    for (const row of r.rows) {
+      const peak = row.peak === 'quant' ? h.cubeQuant : h.cube;
+      const floorCompute = row.flops / peak;
+      const floorMemory = row.bytes / h.bw;
+      assert(row.seconds >= Math.max(floorCompute, floorMemory) - 1e-15,
+        row.name + ' beats its floor in ' + opt.mode);
+    }
+    assert(r.seconds > 0, 'zero total in ' + opt.mode);
   }
 });
 

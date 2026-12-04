@@ -1,0 +1,172 @@
+[
+ {
+  "mode": "prefill",
+  "concurrency": 1,
+  "prompt": 2561,
+  "output": 16,
+  "measured": {
+   "ttftMs": 381.76072109490633,
+   "tpotMs": 4.4090876045326395,
+   "stepMs": 16.66858425596729,
+   "tokensPerStep": 5,
+   "outputTokPerS": 35.67963679539554,
+   "acceptance": 0.8,
+   "acceptedPerDraft": 4
+  },
+  "simulated": {
+   "ttftMs": 164.3631470311888,
+   "stepMs": null,
+   "perRankBatch": null
+  },
+  "mfu": 0.24036622566618043,
+  "mbu": null,
+  "ratio": {
+   "ttft": 2.322666169335789,
+   "step": null,
+   "tpot": null
+  }
+ },
+ {
+  "mode": "prefill",
+  "concurrency": 8,
+  "prompt": 2561,
+  "output": 16,
+  "measured": {
+   "ttftMs": 559.6898782241624,
+   "tpotMs": 12.830132996896282,
+   "stepMs": 40.308558765833304,
+   "tokensPerStep": 2.648148148148148,
+   "outputTokPerS": 153.88820492761258,
+   "acceptance": 0.3296296296296296,
+   "acceptedPerDraft": 1.6481481481481481
+  },
+  "simulated": {
+   "ttftMs": 164.3631470311888,
+   "stepMs": null,
+   "perRankBatch": null
+  },
+  "mfu": 0.16395219425503013,
+  "mbu": null,
+  "ratio": {
+   "ttft": 3.4052029809210103,
+   "step": null,
+   "tpot": null
+  }
+ },
+ {
+  "mode": "decode",
+  "concurrency": 1,
+  "prompt": 361,
+  "output": 256,
+  "measured": {
+   "ttftMs": 272.8394998703152,
+   "tpotMs": 2.8718720902414883,
+   "stepMs": 16.651097843846813,
+   "tokensPerStep": 5.909090909090909,
+   "outputTokPerS": 254.60278953866398,
+   "acceptance": 0.9818181818181818,
+   "acceptedPerDraft": 4.909090909090909
+  },
+  "simulated": {
+   "ttftMs": null,
+   "stepMs": 4.3452514892799385,
+   "perRankBatch": 1
+  },
+  "mfu": 0.012519861482004225,
+  "mbu": 0.18323671411491882,
+  "bytesPerStepGiB": 9.092964098788798,
+  "bandwidthGBps": 586.3574851677403,
+  "ratio": {
+   "ttft": null,
+   "step": 3.8320216643216902,
+   "tpot": 3.9054478900437704
+  }
+ },
+ {
+  "mode": "decode",
+  "concurrency": 8,
+  "prompt": 361,
+  "output": 256,
+  "measured": {
+   "ttftMs": 552.0811497990508,
+   "tpotMs": 4.501116214726376,
+   "stepMs": 27.922916993408467,
+   "tokensPerStep": 4.7482678983833715,
+   "outputTokPerS": 992.5322455083731,
+   "acceptance": 0.7496535796766743,
+   "acceptedPerDraft": 3.748267898383372
+  },
+  "simulated": {
+   "ttftMs": null,
+   "stepMs": 4.3452514892799385,
+   "perRankBatch": 1
+  },
+  "mfu": 0.0060692688878848594,
+  "mbu": 0.10926839971743449,
+  "bytesPerStepGiB": 9.092964098788798,
+  "bandwidthGBps": 349.6588790957903,
+  "ratio": {
+   "ttft": null,
+   "step": 6.4260761574551895,
+   "tpot": 4.918588873855909
+  }
+ },
+ {
+  "mode": "decode",
+  "concurrency": 32,
+  "prompt": 361,
+  "output": 256,
+  "measured": {
+   "ttftMs": 581.0674340318656,
+   "tpotMs": 5.611193775314628,
+   "stepMs": 30.173328438421194,
+   "tokensPerStep": 4.4972647702407,
+   "outputTokPerS": 3554.4466097486948,
+   "acceptance": 0.69945295404814,
+   "acceptedPerDraft": 3.4972647702407
+  },
+  "simulated": {
+   "ttftMs": null,
+   "stepMs": 4.383153859558773,
+   "perRankBatch": 4
+  },
+  "mfu": 0.021286567258754004,
+  "mbu": 0.404475424252817,
+  "bytesPerStepGiB": 9.092964098788798,
+  "bandwidthGBps": 1294.3213576090145,
+  "ratio": {
+   "ttft": null,
+   "step": 6.883930933115493,
+   "tpot": 5.757275444411768
+  }
+ },
+ {
+  "mode": "decode",
+  "concurrency": 64,
+  "prompt": 361,
+  "output": 256,
+  "measured": {
+   "ttftMs": 627.3815674612706,
+   "tpotMs": 6.553557078187427,
+   "stepMs": 36.071797327371634,
+   "tokensPerStep": 4.488645690834473,
+   "outputTokPerS": 6096.555005656869,
+   "acceptance": 0.6977291381668946,
+   "acceptedPerDraft": 3.488645690834473
+  },
+  "simulated": {
+   "ttftMs": null,
+   "stepMs": 4.43369035326389,
+   "perRankBatch": 8
+  },
+  "mfu": 0.03562130866938049,
+  "mbu": 0.6766710131180076,
+  "bytesPerStepGiB": 9.092964098788798,
+  "bandwidthGBps": 2165.3472419776244,
+  "ratio": {
+   "ttft": null,
+   "step": 8.135840451919956,
+   "tpot": 6.634788042197972
+  }
+ }
+]

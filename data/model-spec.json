@@ -507,12 +507,17 @@
    "cube_bf16_TFLOPS": 430.3,
    "cube_fp16_TFLOPS": 429.0,
    "vector_fp32_stream_Tops": 0.404,
-   "note": "torch_npu micro-benchmarks on npu:0, 2026-12-04"
+   "note": "torch_npu micro-benchmarks on npu:0, 2026-12-04",
+   "cube_fp8_e4m3_TFLOPS": 846.2,
+   "cube_fp8_e5m2_TFLOPS": 852.6,
+   "cube_int8_TFLOPS": 849.6,
+   "fp4_probe": "torch.float4_e2m1fn_x2 exists but aclnnDynamicMxQuantV3 is unsupported (561002) on CANN 9.2.1"
   },
   "peak": {
    "hbm_TBps": 3.2,
    "cube_bf16_TFLOPS": 430,
-   "note": "peak = measured sustained; FP8/FP4 cube peaks unmeasured on this stack"
+   "note": "peak = measured sustained; FP8/FP4 cube peaks unmeasured on this stack",
+   "cube_fp8_TFLOPS": 846
   }
  },
  "runtime_anchors": {
@@ -540,5 +545,82 @@
   "page_per_block": 1657728,
   "bytes_per_token": 12951,
   "source": "measured allocator log 32.13 GiB / 2,663,784 tokens"
+ },
+ "perf_measured": {
+  "config": "DSpark spec=5 \u00b7 FULL_DECODE_ONLY \u00b7 DP8/TP1/EP8 \u00b7 Engram offload \u00b7 Mooncake KV pool",
+  "measured_at": "2026-12-04T15:40:00+08:00",
+  "spec_tokens_requested": 7,
+  "spec_tokens_used": 5,
+  "spec_rejected_reason": "num_speculative_tokens must be divisible by n_predict=5 (dspark_block_size)",
+  "prefill": [
+   {
+    "concurrency": 1,
+    "prompt": 2561,
+    "ttft_ms": 381.8,
+    "mfu": 0.24
+   },
+   {
+    "concurrency": 8,
+    "prompt": 2561,
+    "ttft_ms": 559.7,
+    "mfu": 0.164
+   }
+  ],
+  "decode": [
+   {
+    "concurrency": 1,
+    "prompt": 361,
+    "output": 256,
+    "tpot_ms": 2.87,
+    "step_ms": 16.65,
+    "tokens_per_step": 5.91,
+    "accept": 0.982,
+    "tok_s": 255,
+    "mfu": 0.013,
+    "mbu": 0.183
+   },
+   {
+    "concurrency": 8,
+    "prompt": 361,
+    "output": 256,
+    "tpot_ms": 4.5,
+    "step_ms": 27.92,
+    "tokens_per_step": 4.75,
+    "accept": 0.75,
+    "tok_s": 993,
+    "mfu": 0.006,
+    "mbu": 0.109
+   },
+   {
+    "concurrency": 32,
+    "prompt": 361,
+    "output": 256,
+    "tpot_ms": 5.61,
+    "step_ms": 30.17,
+    "tokens_per_step": 4.5,
+    "accept": 0.699,
+    "tok_s": 3554,
+    "mfu": 0.021,
+    "mbu": 0.404
+   },
+   {
+    "concurrency": 64,
+    "prompt": 361,
+    "output": 256,
+    "tpot_ms": 6.55,
+    "step_ms": 36.07,
+    "tokens_per_step": 4.49,
+    "accept": 0.698,
+    "tok_s": 6097,
+    "mfu": 0.036,
+    "mbu": 0.677
+   }
+  ],
+  "bytes_per_step_gib": 9.09,
+  "step_gap_attribution": {
+   "weights_pct": 7.9,
+   "compute_pct": 4.7,
+   "comm_and_sync_pct": 87.4
+  }
  }
 }
