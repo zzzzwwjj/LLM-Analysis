@@ -1,0 +1,544 @@
+{
+ "meta": {
+  "model": "DeepSeek-V4.1-Flash-1017",
+  "slug": "dsv41",
+  "checkpoint_dir": "/home/models/DeepSeek-V4.1-Flash-1017",
+  "architectures": [
+   "DeepseekV41ForCausalLM"
+  ],
+  "model_type": "deepseek_v41",
+  "shards": 48,
+  "measured_at": "2026-12-04T06:40:00+08:00",
+  "runtime": "vLLM 0.30.0 + vllm-ascend 0.30.0 + CANN 9.2.1 + torch_npu 2.10.0.post7",
+  "deploy": "DP8 / TP1 / EP8, AscendStore(mooncake) 25GB x 8, engram cpu_offload"
+ },
+ "config": {
+  "vocab_size": 129280,
+  "hidden_size": 5120,
+  "num_hidden_layers": 40,
+  "moe_intermediate_size": 2304,
+  "num_attention_heads": 64,
+  "num_key_value_heads": 1,
+  "head_dim": 512,
+  "qk_rope_head_dim": 64,
+  "q_lora_rank": 1280,
+  "o_lora_rank": 1024,
+  "o_groups": 8,
+  "n_routed_experts": 384,
+  "n_shared_experts": 1,
+  "num_experts_per_tok": 6,
+  "routed_scaling_factor": 1.5,
+  "max_position_embeddings": 1048576,
+  "rope_theta": 10000,
+  "rope_scaling": {
+   "rope_type": "yarn",
+   "factor": 16,
+   "original_max_position_embeddings": 65536
+  },
+  "sliding_window": 128,
+  "compress_ratios": [
+   0,
+   0,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   2,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "kv_source_layer_ids": [
+   2,
+   8,
+   14,
+   20
+  ],
+  "index_source_layer_ids": [
+   2,
+   8,
+   14,
+   20,
+   24,
+   28,
+   32,
+   36
+  ],
+  "index_n_heads": 32,
+  "index_head_dim": 128,
+  "index_topk": 512,
+  "candidate_source_layer_id": 20,
+  "candidate_topk_blocks": 2048,
+  "candidate_block_size": 8,
+  "hc_mult": 4,
+  "hc_sinkhorn_iters": 20,
+  "hc_eps": 1e-06,
+  "engram_layer_ids": [
+   1,
+   14
+  ],
+  "engram_num_embeddings": [
+   384006168,
+   384016682
+  ],
+  "engram_max_ngram_size": 4,
+  "engram_n_heads": 8,
+  "engram_head_dim": 256,
+  "num_nextn_predict_layers": 3,
+  "dspark_block_size": 5,
+  "dspark_target_layer_ids": [
+   37,
+   38,
+   39
+  ],
+  "dspark_markov_rank": 256,
+  "dspark_n_routed_experts": 128,
+  "dspark_num_experts_per_tok": 3,
+  "swiglu_limit": 10.0,
+  "rms_norm_eps": 1e-20,
+  "tie_word_embeddings": false,
+  "quant": {
+   "attn": "FP8 E4M3 block32x32 + E8M0",
+   "routed_experts": "FP4 packed in I8, block32 + E8M0",
+   "shared_experts": "FP8 E4M3 block32x32",
+   "kv": "FP4 packed (A5), bf16 scale/16",
+   "swa": "FP8 + bf16 scale/32",
+   "indexer_k": "FP4 packed + uint8 scale/32"
+  }
+ },
+ "checkpoint": {
+  "total_bytes": 510286023000,
+  "total_gib": 475.2408927306533,
+  "tensors": 96085,
+  "families": {
+   "moe.experts": 288777830400,
+   "layer_other.engram.embed.weight": 196613849600,
+   "mtp": 7932874632,
+   "layer_other.engram.embed.scale": 6144182800,
+   "attn.wq_b": 1679360000,
+   "attn.wo_b": 1679360000,
+   "moe.shared": 1416960000,
+   "attn.wo_a": 1343488000,
+   "embed": 1323827200,
+   "head": 1323827200,
+   "vision": 823685120,
+   "layer_other.engram.wkv.weight": 314572800,
+   "attn.wq_a": 262400000,
+   "moe.gate": 157409280,
+   "mhc": 157295040,
+   "aligner": 146821120,
+   "attn.wkv": 104960000,
+   "attn.indexer": 45130752,
+   "attn.compressor": 36704256,
+   "norms": 819200,
+   "layer_other.engram.wkv.scale": 307200,
+   "attn.q_norm": 102400,
+   "layer_other.engram.q_weight": 81920,
+   "layer_other.engram.k_weight": 81920,
+   "attn.kv_norm": 40960,
+   "image_tokens": 30720,
+   "attn.attn_sink": 10240,
+   "final_norm": 10240
+  },
+  "per_layer": [
+   {
+    "layer": 0,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 1,
+    "bytes": 108924651160,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 101535150272
+   },
+   {
+    "layer": 2,
+    "bytes": 7405694680,
+    "attn_bytes": 142936832,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 3,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 4,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 5,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 6,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 7,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 8,
+    "bytes": 7405694680,
+    "attn_bytes": 142936832,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 9,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 10,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 11,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 12,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 13,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 14,
+    "bytes": 108943620648,
+    "attn_bytes": 142936832,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 101537925968
+   },
+   {
+    "layer": 15,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 16,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 17,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 18,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 19,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 20,
+    "bytes": 7400451800,
+    "attn_bytes": 137693952,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 21,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 22,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 23,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 24,
+    "bytes": 7395076568,
+    "attn_bytes": 132318720,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 25,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 26,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 27,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 28,
+    "bytes": 7395076568,
+    "attn_bytes": 132318720,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 29,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 30,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 31,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 32,
+    "bytes": 7395076568,
+    "attn_bytes": 132318720,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 33,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 34,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 35,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 36,
+    "bytes": 7395076568,
+    "attn_bytes": 132318720,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 37,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 38,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   },
+   {
+    "layer": 39,
+    "bytes": 7389500888,
+    "attn_bytes": 126743040,
+    "moe_bytes": 7258804992,
+    "mhc_bytes": 3932376,
+    "engram_bytes": 0
+   }
+  ]
+ },
+ "hardware": {
+  "device": "Ascend950DT_9582",
+  "count": 8,
+  "hbm_gib_per_card": 91.75,
+  "ai_cores": 32,
+  "aicore_mhz": 1650,
+  "cann": "9.2.1",
+  "driver": "25.6.rc1",
+  "measured": {
+   "hbm_copy_GBps": 3273.6,
+   "hbm_triad_GBps": 4948.4,
+   "cube_bf16_TFLOPS": 430.3,
+   "cube_fp16_TFLOPS": 429.0,
+   "vector_fp32_stream_Tops": 0.404,
+   "note": "torch_npu micro-benchmarks on npu:0, 2026-12-04"
+  },
+  "peak": {
+   "hbm_TBps": 3.2,
+   "cube_bf16_TFLOPS": 430,
+   "note": "peak = measured sustained; FP8/FP4 cube peaks unmeasured on this stack"
+  }
+ },
+ "runtime_anchors": {
+  "model_loading_gib": 45.26,
+  "model_loading_s": 648.85,
+  "kv_cache_gib": 32.13,
+  "kv_tokens": 2663784,
+  "kv_bytes_per_token": 12951,
+  "max_concurrency_32k": 81.29,
+  "gpu_mem_util": 0.9,
+  "hbm_used_gib": 90,
+  "host_peak_gib": 1065,
+  "host_irreducible_gib": 600,
+  "engram_shm_gib": 189.1,
+  "mooncake_gib": 200,
+  "page_cache_gib": 420
+ },
+ "kv_geometry": {
+  "block_size": 128,
+  "slots": 4,
+  "kv_head_bytes_ratio1": 320,
+  "kv_head_bytes_ratio2": 160,
+  "index_head_bytes": 68,
+  "swa_head_bytes": 544,
+  "page_per_block": 1657728,
+  "bytes_per_token": 12951,
+  "source": "measured allocator log 32.13 GiB / 2,663,784 tokens"
+ }
+}
